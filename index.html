@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>准心设置工具 - 网页预览</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="intro-band" aria-labelledby="appTitle">
+        <div class="intro-copy">
+          <p class="eyebrow">Windows 桌面准心工具</p>
+          <h1 id="appTitle">准心设置工具</h1>
+          <p class="summary">
+            开启后准心固定在屏幕中心，并支持颜色、尺寸、线条粗细、中心间距、透明度和样式切换。
+            当前网页按原软件的参数逻辑制作，适合在下载前快速预览效果。
+          </p>
+        </div>
+        <div class="intro-stats" aria-label="核心参数">
+          <span>cross</span>
+          <span>circle</span>
+          <span>dot</span>
+          <span>custom</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="准心预览与设置">
+        <aside class="control-panel" aria-labelledby="panelTitle">
+          <div class="panel-title-row">
+            <div>
+              <p class="eyebrow">Control Panel</p>
+              <h2 id="panelTitle">控制面板</h2>
+            </div>
+            <label class="switch" aria-label="开启或关闭准心">
+              <input id="enabledInput" type="checkbox" checked />
+              <span class="switch-track">
+                <span class="switch-thumb"></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="style-picker" role="radiogroup" aria-label="准心样式">
+            <button class="style-button" type="button" data-style="custom" aria-pressed="true">自定义</button>
+            <button class="style-button" type="button" data-style="cross" aria-pressed="false">十字</button>
+            <button class="style-button" type="button" data-style="circle" aria-pressed="false">圆环</button>
+            <button class="style-button" type="button" data-style="dot" aria-pressed="false">圆点</button>
+          </div>
+
+          <label class="range-field" for="sizeInput">
+            <span class="field-head">
+              <span>准心大小</span>
+              <output id="sizeValue" for="sizeInput">11</output>
+            </span>
+            <input id="sizeInput" type="range" min="2" max="40" value="11" />
+          </label>
+
+          <label class="range-field" for="widthInput">
+            <span class="field-head">
+              <span>线条粗细</span>
+              <output id="widthValue" for="widthInput">2</output>
+            </span>
+            <input id="widthInput" type="range" min="1" max="8" value="2" />
+          </label>
+
+          <label class="range-field" for="gapInput">
+            <span class="field-head">
+              <span>中心间距</span>
+              <output id="gapValue" for="gapInput">8</output>
+            </span>
+            <input id="gapInput" type="range" min="0" max="10" value="8" />
+          </label>
+
+          <label class="range-field" for="opacityInput">
+            <span class="field-head">
+              <span>透明度</span>
+              <output id="opacityValue" for="opacityInput">100%</output>
+            </span>
+            <input id="opacityInput" type="range" min="0" max="100" value="100" />
+          </label>
+
+          <div class="color-block">
+            <label class="color-picker" for="colorInput">
+              <span>准心颜色</span>
+              <input id="colorInput" type="color" value="#ff0000" />
+            </label>
+            <div class="swatches" aria-label="常用颜色">
+              <button type="button" data-color="#ff0000" style="--swatch: #ff0000" aria-label="红色"></button>
+              <button type="button" data-color="#38e27a" style="--swatch: #38e27a" aria-label="绿色"></button>
+              <button type="button" data-color="#22d3ee" style="--swatch: #22d3ee" aria-label="青色"></button>
+              <button type="button" data-color="#f8d34a" style="--swatch: #f8d34a" aria-label="黄色"></button>
+              <button type="button" data-color="#ffffff" style="--swatch: #ffffff" aria-label="白色"></button>
+            </div>
+          </div>
+
+          <div class="config-preview" aria-label="当前配置">
+            <div class="config-head">
+              <span>当前参数</span>
+              <button id="resetButton" type="button">恢复默认</button>
+            </div>
+            <pre id="configOutput"></pre>
+          </div>
+        </aside>
+
+        <section class="preview-panel" aria-labelledby="previewTitle">
+          <div class="preview-head">
+            <div>
+              <p class="eyebrow">Live Preview</p>
+              <h2 id="previewTitle">模拟显示器预览框</h2>
+            </div>
+            <span id="statusPill" class="status-pill">准心开启</span>
+          </div>
+
+          <div class="monitor-shell">
+            <div class="monitor-bezel">
+              <div class="screen" id="screen">
+                <canvas id="sceneCanvas" aria-hidden="true"></canvas>
+                <svg id="crosshairSvg" aria-hidden="true"></svg>
+                <div id="offHint" class="off-hint">准心已关闭</div>
+              </div>
+            </div>
+            <div class="monitor-stand" aria-hidden="true"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="download-band" aria-labelledby="downloadTitle">
+        <div>
+          <p class="eyebrow">Download</p>
+          <h2 id="downloadTitle">下载按钮板块</h2>
+          <p>可下载现有 Windows 版本，也可以导出当前网页预览中的参数配置。</p>
+        </div>
+        <div class="download-actions">
+          <a class="download-button primary" href="./dist/准心程序.exe" download>下载 Windows 版</a>
+          <a class="download-button" href="./dist.7z" download>下载压缩包</a>
+          <button class="download-button" id="downloadConfigButton" type="button">导出当前参数</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
